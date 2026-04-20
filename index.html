@@ -68,6 +68,18 @@
   }
   .nav-links a:hover { color: var(--white); }
 
+  .nav-mobile-icon {
+    display: none;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .nav-insurance-icon {
+    width: 18px;
+    height: 18px;
+  }
+
   .nav-cta {
     background: var(--green) !important;
     color: #000 !important;
@@ -463,6 +475,82 @@
     .steps::before { display: none; }
     footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
   }
+
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-text {
+      display: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 0;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      padding: 4px 2px;
+      white-space: nowrap;
+    }
+    .nav-download-text {
+      display: none;
+    }
+    .nav-insurance-text {
+      display: inline;
+    }
+    .nav-insurance-icon {
+      display: none;
+    }
+    .nav-download-icon {
+      display: block;
+    }
+    .nav-insurance-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      padding: 4px 2px;
+      flex-shrink: 0;
+    }
+    .nav-insurance-icon,
+    .nav-download-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+    .nav-cta {
+      width: 36px;
+      height: 36px;
+      padding: 0 !important;
+      border-radius: 50%;
+      border: 1px solid rgba(61,255,79,0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0 !important;
+      margin-left: 0;
+      flex-shrink: 0;
+    }
+  }
 </style>
 </head>
 <body>
@@ -475,8 +563,17 @@
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
     <li><a href="#how">How it works</a></li>
-    <li><a href="privacy.html">Privacy & Terms</a></li>
-    <li><a href="#download" class="nav-cta">Download</a></li>
+    <li>
+      <a href="privacy.html" class="nav-insurance-link">
+        <span class="nav-insurance-text">Privacy & Terms</span>
+      </a>
+    </li>
+    <li>
+      <a href="#download" class="nav-cta">
+        <span class="nav-download-text">Download</span>
+  <img src="preview/download.png" alt="Download" class="nav-mobile-icon nav-download-icon"/>
+      </a>
+    </li>
   </ul>
 </nav>
 
